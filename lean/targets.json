@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-132515-BA7D-hardin-a235291-two-column-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $(n+1)\\times 2$ arrays with entries in $\\{0,1,2,3\\}$ in which every contiguous $2\\times 2$ block satisfies the following condition. The absolute value of the difference between the sum on its main diagonal and the sum on its antidiagonal is $3$.\n\nDoes the following recurrence hold for every integer $n\\ge 5$?\n\n$$\na(n)=14a(n-2)-48a(n-4).\n$$",
+          "title": "Hardin’s two-column array recurrence in OEIS A235291",
+          "value": "The identity computes the count at each greater height from the two earlier counts of the same parity."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下述条件的 $(n+1)\\times 2$ 数组个数。数组的元素取自 $\\{0,1,2,3\\}$，且每个由相邻两行两列构成的 $2\\times 2$ 子块中，主对角线与副对角线上的元素和之差的绝对值为 $3$。\n\n对每个整数 $n\\ge 5$，下列递推式是否成立？\n\n$$\na(n)=14a(n-2)-48a(n-4).\n$$",
+          "title": "Hardin 在 OEIS A235291 中提出的双列数组递推式",
+          "value": "该等式可用行数奇偶性相同的两个较小数组的计数，求出更大数组的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A235291, revision 11 (18 June 2022), FORMULA (%F), first line, “Empirical: a(n) = 14*a(n-2) - 48*a(n-4).” NAME (%N) defines the arrays and OFFSET (%O) is 1,1.",
+        "path": "README.md",
+        "prior_credit": "The first FORMULA line in the cited OEIS revision records the recurrence as empirical. TrureTuring’s fixed Lean declaration proves the identity for the full range of positive lag indices.",
+        "revision": "394b0796bc841b37201e62c58cbee8b906db5700",
+        "sha256": "16478f6986cc4716e9f13bcf789a126194b3df5527986d8222893092c858cd4e"
+      },
+      "state": "preparing",
+      "target_digest": "25bab43a9351aaf0adb6597b6b306473802873cf86ee1e2ef98381a7eb5986a3"
+    }
+  }
 }
