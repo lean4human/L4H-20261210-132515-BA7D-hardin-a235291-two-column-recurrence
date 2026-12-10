@@ -24,6 +24,30 @@
           "value": "该等式可用行数奇偶性相同的两个较小数组的计数，求出更大数组的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first complete window is n = 5, with lagged indices 3 and 1. The boundary equality agrees with the published data.",
+        "correspondence": {
+          "conclusion": "The empirical recurrence is an equality in ℤ with multiplier 14 at lag two and multiplier −48 at lag four.",
+          "correspondence": "The frozen count and the fixed upstream C 3 3 n 1 unfold to the cardinality of the same subtype. The integer and natural index domains agree above the lower bound.",
+          "definitions": "The grid is a function on row and column indices into Fin 4. The local property tests absolute diagonal difference and Nat.card counts the legal subtype.",
+          "hypotheses": "Every adjacent two-by-two block has absolute diagonal sum difference three. The recurrence applies at n ≥ 5, when both lagged indices lie in the sequence.",
+          "reviewer": "site-review-Q5RReYN_8g7OhwLDUH_EhMMPh_OhHmJp0uTMsEZZkcU",
+          "scope": "The target covers the first FORMULA line for the two-column sequence. Barker’s generating series and the rectangular and square recurrences have their own source locators.",
+          "source_statement": "OEIS A235291 revision 11 has the indexed array count in NAME, the signed identity in the first FORMULA line and index one in OFFSET."
+        },
+        "dependencies": "The frozen target uses Mathlib for finite indices, cardinality and integer arithmetic. The solution imports the fixed TrureTuring theorem result.",
+        "domains": "Each grid is an indexed rectangular filling by the symbols 0 through 3. The admissible lag indices are positive and arithmetic on the counts is integral.",
+        "evidence": {
+          "audit_sha256": "b39e88b99e1ad52630149685e6b950f55d52902afcc3abd407181b4860b2c0e4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cbbbc11cdb89e0a63481609ca71886462a4d1f19b601966de826233533dff417"
+        },
+        "nonvacuity": "Arbitrarily many rows can alternate between (3,0) and (0,0). Every block then has absolute diagonal difference three.",
+        "preparer": "site-publication-394b0796bc841b37201e62c58cbee8b906db5700",
+        "reviewer": "site-review-Q5RReYN_8g7OhwLDUH_EhMMPh_OhHmJp0uTMsEZZkcU",
+        "source_sha256": "16478f6986cc4716e9f13bcf789a126194b3df5527986d8222893092c858cd4e",
+        "target_digest": "25bab43a9351aaf0adb6597b6b306473802873cf86ee1e2ef98381a7eb5986a3"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "394b0796bc841b37201e62c58cbee8b906db5700",
         "sha256": "16478f6986cc4716e9f13bcf789a126194b3df5527986d8222893092c858cd4e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "25bab43a9351aaf0adb6597b6b306473802873cf86ee1e2ef98381a7eb5986a3"
     }
   }
