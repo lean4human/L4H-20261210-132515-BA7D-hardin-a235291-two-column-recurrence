@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At sequence index 1 the grid has two rows. At the first recurrence window the three grid heights are six, four and two.",
+      "clause": "array-shape",
+      "conclusion": "The grid has n+1 rows, two columns and exactly the four permitted entries specified by the source.",
+      "definitions": "Fin (n + 1) indexes the rows, Fin 2 the columns, and Fin 4 the symbols 0 through 3.",
+      "dependencies": "The grid type uses finite index types and ordinary functions from Mathlib. It does not use any initial sequence values.",
+      "hypotheses": "Each candidate is a function on all pairs of row and column indices. The next clause restricts the candidate by the block condition.",
+      "nonvacuity": "The finite ambient grid type is populated. Alternating the rows (3,0) and (0,0) also gives legal fillings.",
+      "quantifiers": "The grid is defined for each natural parameter n. The published sequence uses the positive parameters.",
+      "scope_and_credit": "This is the two-column array in the NAME field of Hardin’s A235291. A235301 separately varies the second side of the array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique column start is zero. The last row start is n−1 and its successor is row n.",
+      "clause": "block-condition",
+      "conclusion": "Int.natAbs requires the difference to be 3 or −3, both of which occur in the first displayed OEIS filling.",
+      "definitions": "The castSucc and succ embeddings pick adjacent coordinates. The first sum is on the main diagonal and the second on the antidiagonal.",
+      "dependencies": "The predicate uses Fin successor embeddings and Int.natAbs from Mathlib. Its expression agrees with the fixed upstream Legal after specializing to stress 3 and width two.",
+      "hypotheses": "Finite cell values are interpreted in ℤ before summing and subtracting. The magnitude test treats both signs of the difference equally.",
+      "nonvacuity": "The rows (3,0) and (0,0) can alternate to produce the required magnitudes at every positive index.",
+      "quantifiers": "For each candidate, Fin n and Fin 1 enumerate every upper left coordinate of a block.",
+      "scope_and_credit": "The block condition is the absolute diagonal difference specified in the NAME field of Hardin’s OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source sequence starts at index 1. All three count occurrences in the target have positive indices.",
+      "clause": "indexed-count",
+      "conclusion": "The resulting natural number is the published a(n). The recurrence interprets each count as an integer.",
+      "definitions": "Nat.card is the cardinality of the subtype of legal fillings. Index positions are retained and subtype proofs do not multiply the fillings.",
+      "dependencies": "The ambient grid and the legal subtype are finite. Unfolding the fixed upstream C 3 3 n 1 gives the same Nat.card expression.",
+      "hypotheses": "A filling contributes exactly when every contiguous block satisfies the local restriction. Each position is fixed, so symmetries need not be factored out.",
+      "nonvacuity": "Alternating the rows (3,0) and (0,0) gives an element in the counted subtype at every positive index.",
+      "quantifiers": "At each n the count ranges over the functions on the whole indexed grid that satisfy the legal predicate.",
+      "scope_and_credit": "The counted objects are the indexed arrays of Hardin’s NAME field. Colin Barker’s separately credited series concerns the same count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 5 the arguments are 5, 3 and 1. At n = 4 the lag of four would reach zero, outside the published sequence.",
+      "clause": "first-complete-window",
+      "conclusion": "The implication asserts equality over the full domain where both lagged terms are defined in the published sequence.",
+      "definitions": "The first component of the published offset is one. The two lagged arguments are natural indices in Lean.",
+      "dependencies": "The bound follows from OFFSET and the lag lengths. The Lean implication uses order and subtraction on natural indices.",
+      "hypotheses": "The bound 5 ≤ n puts n−4 at or above one and n−2 at or above three, so neither index subtraction truncates.",
+      "nonvacuity": "Every natural index from five onward satisfies the bound. The OEIS explicitly lists data and sample legal fillings at n = 5.",
+      "quantifiers": "The question covers every integer at least five. With this lower bound the natural indices in Lean cover the same domain.",
+      "scope_and_credit": "The frozen lower bound makes explicit the first complete window of Hardin’s empirical formula with the published offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 5 the published data give a(5) = 1888, a(3) = 272 and a(1) = 40, with 1888 = 14 × 272 − 48 × 40.",
+      "clause": "signed-recurrence",
+      "conclusion": "The equality has the present count on the left and 14 times the lag-two count minus 48 times the lag-four count on the right.",
+      "definitions": "All occurrences of a are the same count of indexed legal fillings. Each cardinality is cast to ℤ.",
+      "dependencies": "The expression uses integer casts from natural cardinalities and signed integer arithmetic. The fixed upstream result states this equality directly.",
+      "hypotheses": "The bound on n is the only recurrence premise. The coefficients and signs are as in the first OEIS FORMULA line.",
+      "nonvacuity": "There are legal arrays and a complete recurrence window at index five. All later indices are also included.",
+      "quantifiers": "For every n with 5 ≤ n, the same equality applies to the three counts at n, n−2 and n−4.",
+      "scope_and_credit": "Hardin’s entry records the recurrence as empirical. TrureTuring supplies the formal proof of the entire signed equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cbbbc11cdb89e0a63481609ca71886462a4d1f19b601966de826233533dff417",
+  "repository": "lean4human/L4H-20261210-132515-BA7D-hardin-a235291-two-column-recurrence",
+  "reviewer_operation": "site-review-Q5RReYN_8g7OhwLDUH_EhMMPh_OhHmJp0uTMsEZZkcU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the array dimensions and alphabet, the absolute block condition, the counting of distinct indexed fillings, the universal range from the OEIS offset, and both signed terms of the first empirical formula. The English frozen prose and the submitted Chinese translation give the same mathematical conditions. The later generating-function line is credited to Colin Barker and has its own locator.",
+  "source_digest": "16478f6986cc4716e9f13bcf789a126194b3df5527986d8222893092c858cd4e",
+  "target_id": "proposition"
+}
